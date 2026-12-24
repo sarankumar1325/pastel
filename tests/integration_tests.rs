@@ -123,3 +123,26 @@ fn set_basic() {
         .success()
         .stdout("hsl(0,0.0%,50.0%)\n");
 }
+
+#[test]
+fn list_random_omits_duplicate_colors() {
+    let sorted_lines = |sort_order: &str| {
+        let output = pastel()
+            .arg("list")
+            .arg("--sort")
+            .arg(sort_order)
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+
+        let mut lines: Vec<String> = String::from_utf8(output.stdout)
+            .unwrap()
+            .lines()
+            .map(String::from)
+            .collect();
+        lines.sort();
+        lines
+    };
+
+    assert_eq!(sorted_lines("random"), sorted_lines("hue"));
+}

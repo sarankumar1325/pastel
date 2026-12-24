@@ -1,3 +1,9 @@
+# unreleased
+
+## Bugfixes
+
+- Do not list the same color under several names in `pastel list --sort random` (@sarankumar1325)
+
 # v0.12.0
 
 ## Features

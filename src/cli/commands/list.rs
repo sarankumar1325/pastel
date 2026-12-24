@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 use crate::commands::prelude::*;
 use crate::commands::sort::key_function;
 
@@ -13,8 +15,12 @@ impl GenericCommand for ListCommand {
             .expect("required argument");
 
         let mut colors: Vec<&NamedColor> = NAMED_COLORS.iter().collect();
+        // Remove aliases (e.g. 'aqua' and 'cyan') before sorting, as they are
+        // not guaranteed to be adjacent afterwards.
+        let mut seen = HashSet::new();
+        colors.retain(|nc| seen.insert(nc.color.to_u32()));
+
         colors.sort_by_cached_key(|nc| key_function(sort_order, &nc.color));
-        colors.dedup_by(|n1, n2| n1.color == n2.color);
 
         if config.interactive_mode {
             for nc in colors {
