@@ -123,3 +123,13 @@ fn set_basic() {
         .success()
         .stdout("hsl(0,0.0%,50.0%)\n");
 }
+
+#[test]
+fn to_gray_preserves_alpha() {
+    pastel()
+        .arg("to-gray")
+        .arg("rgba(255, 0, 0, 0.5)")
+        .assert()
+        .success()
+        .stdout("hsla(0,0.0%,49.8%,0.5)\n");
+}

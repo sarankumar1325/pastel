@@ -1,3 +1,9 @@
+# unreleased
+
+## Bugfixes
+
+- Preserve the alpha channel in `pastel to-gray` and `Color::to_gray` (@sarankumar1325)
+
 # v0.12.0
 
 ## Features
